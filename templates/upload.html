@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Customer Segmentation</title>
+
+<style>
+
+body{
+background:#0f172a;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:#1e293b;
+padding:40px;
+border-radius:20px;
+text-align:center;
+color:white;
+width:400px;
+}
+
+h1{
+color:#38bdf8;
+}
+
+button{
+background:#38bdf8;
+border:none;
+padding:12px 30px;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+input{
+margin:20px;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>AI Customer Segmentation</h1>
+
+<form action="/analyze" method="post" enctype="multipart/form-data">
+
+<input type="file" name="file" required>
+
+<br>
+
+<button type="submit">
+Analyze Dataset
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

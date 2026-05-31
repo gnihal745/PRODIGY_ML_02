@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Customer Segmentation Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:25px;
+}
+
+.header{
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+padding:25px;
+border-radius:20px;
+margin-bottom:25px;
+box-shadow:0px 8px 20px rgba(0,0,0,0.3);
+}
+
+.header h1{
+font-size:35px;
+margin-bottom:10px;
+}
+
+.header p{
+font-size:18px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:18px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h2{
+color:#38bdf8;
+font-size:18px;
+margin-bottom:15px;
+}
+
+.value{
+font-size:38px;
+font-weight:bold;
+}
+
+.section{
+background:#1e293b;
+padding:25px;
+border-radius:18px;
+margin-bottom:25px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.3);
+}
+
+.section h2{
+color:#38bdf8;
+margin-bottom:20px;
+}
+
+.graph{
+text-align:center;
+}
+
+.graph img{
+width:100%;
+max-width:900px;
+border-radius:15px;
+background:white;
+padding:10px;
+}
+
+.table-container{
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+color:black;
+}
+
+table th{
+background:#2563eb;
+color:white;
+padding:12px;
+}
+
+table td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+table tr:nth-child(even){
+background:#f3f4f6;
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+color:#94a3b8;
+font-size:15px;
+}
+
+.badge{
+background:#10b981;
+padding:5px 12px;
+border-radius:20px;
+font-size:14px;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>AI Customer Segmentation Dashboard</h1>
+<p>K-Means Clustering Analysis Report</p>
+</div>
+
+<!-- Dashboard Cards -->
+
+<div class="cards">
+
+<div class="card">
+<h2>Total Customers</h2>
+<div class="value">{{ total_customers }}</div>
+</div>
+
+<div class="card">
+<h2>Total Clusters</h2>
+<div class="value">{{ total_clusters }}</div>
+</div>
+
+<div class="card">
+<h2>Average Income</h2>
+<div class="value">{{ avg_income }}</div>
+</div>
+
+<div class="card">
+<h2>Avg Spending Score</h2>
+<div class="value">{{ avg_spending }}</div>
+</div>
+
+</div>
+
+<!-- AI Insights -->
+
+<div class="section">
+
+<h2>AI Customer Insights</h2>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+<th>Cluster</th>
+<th>Customers</th>
+<th>Avg Income</th>
+<th>Avg Spending</th>
+<th>AI Insight</th>
+</tr>
+
+{% for row in cluster_stats %}
+
+<tr>
+
+<td>{{ row.cluster }}</td>
+
+<td>{{ row.customers }}</td>
+
+<td>{{ row.avg_income }}</td>
+
+<td>{{ row.avg_spending }}</td>
+
+<td>
+<span class="badge">
+{{ row.insight }}
+</span>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+<!-- Distribution Chart -->
+
+<div class="section">
+
+<h2>Customer Distribution by Cluster</h2>
+
+<div class="graph">
+
+<img src="{{ url_for('static', filename='distribution.png') }}">
+
+</div>
+
+</div>
+
+<!-- Cluster Plot -->
+
+<div class="section">
+
+<h2>Customer Segmentation Visualization</h2>
+
+<div class="graph">
+
+<img src="{{ url_for('static', filename='cluster_plot.png') }}">
+
+</div>
+
+</div>
+
+<!-- Dataset -->
+
+<div class="section">
+
+<h2>Clustered Customer Dataset</h2>
+
+<div class="table-container">
+
+{{ table|safe }}
+
+</div>
+
+</div>
+
+<!-- Recommendations -->
+
+<div class="section">
+
+<h2>Business Recommendations</h2>
+
+<ul style="padding-left:20px;line-height:2;">
+
+<li>Focus marketing campaigns on Premium Customers.</li>
+
+<li>Offer loyalty rewards to Frequent Buyers.</li>
+
+<li>Target Potential High-Value Customers with special promotions.</li>
+
+<li>Provide discount offers for Budget Customers.</li>
+
+<li>Personalize recommendations for Regular Customers.</li>
+
+</ul>
+
+</div>
+
+<div class="footer">
+
+Developed using Python, Flask, Pandas, Scikit-Learn and K-Means Clustering
+
+</div>
+
+</body>
+</html>
